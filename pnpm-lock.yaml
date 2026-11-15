@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@andesine/pages':
-        specifier: 0.11.0
-        version: 0.11.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.12.0
+        version: 0.12.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
       '@andesine/ui':
         specifier: 0.11.0
         version: 0.11.0(solid-js@1.9.18)
@@ -88,8 +88,8 @@ packages:
     resolution: {integrity: sha512-UEuzagKNzndLezdbcHtE0k06iA8SQXTk+rr07kHdnv7QdwSas2SSkt4/giA7qG0V3sULI97pQBAtwswWhygbYQ==}
     engines: {node: '>=22'}
 
-  '@andesine/pages@0.11.0':
-    resolution: {integrity: sha512-q1HvoYA5GKF3Z73PETfGewZdiZWoNDE2kTnRiCGxfIMPfOs45kO9wbEcsKWjErbJQq9thD4hmVc7jrbVo8A0xg==}
+  '@andesine/pages@0.12.0':
+    resolution: {integrity: sha512-ulVRCSddwbsbk+IHaRHOU99REmzcHDFKKtA57RTa5mnsKThfh2o0nvh+uPan3ClZNed5ZvSlNmCEF9V7WArrzw==}
     engines: {node: '>=24'}
     peerDependencies:
       '@resvg/resvg-js': ^2.6.2
@@ -3352,7 +3352,7 @@ snapshots:
       - react
       - supports-color
 
-  '@andesine/pages@0.11.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@andesine/pages@0.12.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@andesine/converters': 0.11.0
       '@andesine/sdk': 0.11.0
@@ -5310,9 +5310,9 @@ snapshots:
 
   '@zag-js/utils@1.43.0': {}
 
-  acorn-jsx@5.3.2(acorn@8.18.0):
+  acorn-jsx@5.3.2(acorn@8.19.0):
     dependencies:
-      acorn: 8.18.0
+      acorn: 8.19.0
 
   acorn@8.18.0: {}
 
@@ -6254,8 +6254,8 @@ snapshots:
 
   micromark-extension-mdxjs@3.0.0:
     dependencies:
-      acorn: 8.18.0
-      acorn-jsx: 5.3.2(acorn@8.18.0)
+      acorn: 8.19.0
+      acorn-jsx: 5.3.2(acorn@8.19.0)
       micromark-extension-mdx-expression: 3.0.1
       micromark-extension-mdx-jsx: 3.0.2
       micromark-extension-mdx-md: 2.0.0
