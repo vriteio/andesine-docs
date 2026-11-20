@@ -12,8 +12,8 @@ importers:
         specifier: 0.12.0
         version: 0.12.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
       '@andesine/ui':
-        specifier: 0.11.0
-        version: 0.11.0(solid-js@1.9.18)
+        specifier: 0.12.0
+        version: 0.12.0(solid-js@1.9.18)
       '@ark-ui/solid':
         specifier: 5.38.0
         version: 5.38.0(solid-js@1.9.18)
@@ -106,8 +106,8 @@ packages:
     resolution: {integrity: sha512-0nz2M6L4yATgJs18Pq7SdiOf30dJqOBBtOjVL40DaqDUwAV0RBG3wDJ7uZk4tIX+zQTb2SWBZQuUPmQyxDhG5Q==}
     engines: {node: '>=22'}
 
-  '@andesine/ui@0.11.0':
-    resolution: {integrity: sha512-mjmY6woBIsd65sKgfoMqGxDqTeBJoJm/upnLOAvN3H3Cj7qT3l3zRMpiKedaNY6oe9Hi8FdN2oIONQ2cG0vlPA==}
+  '@andesine/ui@0.12.0':
+    resolution: {integrity: sha512-fgm3Eyb3Sg42ghDaFBMQkHtKfjqTRfolJyRiNBuz4xTZhxnz3l5yr5yvr636in/CRSe31e54MrHkonj/Yv5FGg==}
     engines: {node: '>=22'}
     peerDependencies:
       solid-js: ^1.9.18
@@ -3386,7 +3386,7 @@ snapshots:
     transitivePeerDependencies:
       - '@opentelemetry/api'
 
-  '@andesine/ui@0.11.0(solid-js@1.9.18)':
+  '@andesine/ui@0.12.0(solid-js@1.9.18)':
     dependencies:
       '@ark-ui/solid': 5.38.0(solid-js@1.9.18)
       solid-js: 1.9.18
