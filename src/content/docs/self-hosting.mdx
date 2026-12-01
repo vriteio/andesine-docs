@@ -9,7 +9,7 @@ Andesine is open source. You can run it on your own server with Docker Compose. 
 
 - A server with Docker and Docker Compose.
 - An email service: [Resend](https://resend.com) or any SMTP server. Andesine sends sign-in codes and invitations by email.
-- An S3-compatible bucket for images, such as AWS S3 or Cloudflare R2. Without it, image uploads are off.
+- An S3-compatible bucket for images, such as AWS S3 or Cloudflare R2, or [Garage](#image-storage-with-garage) on the same server. Without it, image uploads are off.
 - Optional: an OpenAI API key, or a key of another OpenAI-compatible API, for semantic search, AI answers, and image analysis.
 
 ## Run Andesine
@@ -32,21 +32,22 @@ Andesine is open source. You can run it on your own server with Docker Compose. 
   </Step>
 </Steps>
 
-The web app listens on port `3000`, and the API on port `3333`.
+The web app listens on port `3000`, and the API on port `3333`. To use other ports, set `WEB_PORT` and `BACKEND_PORT`. PostgreSQL, Redis, and Typesense are not open outside Docker.
 
 ## Required settings
 
-| Setting                       | Value                                                                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `PUBLIC_APP_HOST`             | The host of the app, such as `andesine.example.com`                                                                          |
-| `PUBLIC_API_HOST`             | The host of the API, such as `api.andesine.example.com`                                                                      |
-| `PUBLIC_SECURE`               | `true` when you serve Andesine over HTTPS                                                                                    |
-| `PUBLIC_COOKIE_DOMAIN`        | The domain of the sign-in cookies, such as `andesine.example.com`                                                            |
-| `SECRET`                      | A random secret. Create it with `openssl rand -hex 32`.                                                                      |
-| `ENCRYPTION_KEYS`             | Keys that encrypt stored secrets, as JSON: `[{"id":"key-1","key":"<key>"}]`. Create each key with `openssl rand -base64 32`. |
-| `SENDER_EMAIL`, `SENDER_NAME` | The sender of emails                                                                                                         |
-| `RESEND_API_KEY`, or `SMTP_*` | The email service                                                                                                            |
-| `TYPESENSE_API_KEY`           | A random secret for search                                                                                                   |
+| Setting                       | Value                                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_APP_HOST`             | The host of the app, such as `andesine.example.com`                                                                                                |
+| `PUBLIC_API_HOST`             | The host of the API, such as `api.andesine.example.com`                                                                                            |
+| `PUBLIC_SECURE`               | `true` when you serve Andesine over HTTPS                                                                                                          |
+| `PUBLIC_COOKIE_DOMAIN`        | The domain of the sign-in cookies, such as `andesine.example.com`                                                                                  |
+| `SECRET`                      | A random secret. Create it with `openssl rand -hex 32`.                                                                                            |
+| `ENCRYPTION_KEYS`             | Keys that encrypt stored secrets, as JSON: `[{"id":"key-1","key":"<key>"}]`. Create each key with `openssl rand -base64 32`.                       |
+| `POSTGRES_PASSWORD`           | The database password. Create it with `openssl rand -hex 16`, and set it before the first start. Instances that started without it use `andesine`. |
+| `SENDER_EMAIL`, `SENDER_NAME` | The sender of emails                                                                                                                               |
+| `RESEND_API_KEY`, or `SMTP_*` | The email service                                                                                                                                  |
+| `TYPESENSE_API_KEY`           | A random secret for search. Create it with `openssl rand -hex 32`. Compose does not start without it.                                              |
 
 <Callout type="warning">
   Back up `ENCRYPTION_KEYS` with your database. Without the keys, Andesine cannot read the stored secrets, such as webhook secrets. To change keys, add a new key first in the list and keep the old keys.
@@ -67,11 +68,59 @@ To show the Google and GitHub sign-in buttons, also set `PUBLIC_GOOGLE_AUTH_ENAB
 
 `.env.example` describes all settings. Set `PUBLIC_*` values before you build, because they are built into the web app.
 
+Browsers load images directly from the bucket. In the CORS settings of the bucket, allow `GET` requests from the app address:
+
+```json
+[{ "AllowedOrigins": ["https://andesine.example.com"], "AllowedMethods": ["GET"], "AllowedHeaders": ["*"] }]
+```
+
+## Image storage with Garage
+
+If you don't have an S3 bucket, run [Garage](https://garagehq.deuxfleurs.fr), an open-source S3-compatible storage, with Andesine. Compose starts it when you set the `garage` profile. On the first start, Garage creates the bucket and the key from your `ASSET_S3_*` settings. Browsers load images from Garage, so serve its port over HTTPS with your reverse proxy, such as `s3.andesine.example.com` to `127.0.0.1:3900`.
+
+Add these settings to `.env`:
+
+```sh
+COMPOSE_PROFILES=garage
+ASSET_S3_BUCKET=andesine
+ASSET_S3_REGION=garage
+ASSET_S3_ENDPOINT=https://s3.andesine.example.com
+ASSET_S3_FORCE_PATH_STYLE=true
+ASSET_S3_ACCESS_KEY_ID=GK<32 hex characters>
+ASSET_S3_SECRET_ACCESS_KEY=<64 hex characters>
+GARAGE_RPC_SECRET=<64 hex characters>
+# Optional: the local port for the proxy; the default is 3900
+GARAGE_PORT=3900
+```
+
+Create the key ID with `echo "GK$(openssl rand -hex 16)"`, and the two secrets each with `openssl rand -hex 32`. Then run `docker compose up -d`.
+
+Garage has no command for CORS settings, so set them once with the AWS CLI. Use your key, bucket, and app address:
+
+```sh
+docker run --rm --network host \
+  -e AWS_ACCESS_KEY_ID=<key ID> -e AWS_SECRET_ACCESS_KEY=<secret key> \
+  amazon/aws-cli s3api put-bucket-cors \
+  --endpoint-url http://127.0.0.1:3900 --region garage --bucket andesine \
+  --cors-configuration '{"CORSRules":[{"AllowedOrigins":["https://andesine.example.com"],"AllowedMethods":["GET"],"AllowedHeaders":["*"]}]}'
+```
+
+Garage keeps the images in the `garage-data` volume. Back it up with your database.
+
 ## HTTPS
 
 Put a reverse proxy, such as Caddy or nginx, in front of the app and the API, and serve both over HTTPS. Set `TRUST_PROXY` to the address of the proxy, so that the API sees the real addresses of visitors.
 
-Do not open the ports of PostgreSQL, Redis, and Typesense to the internet. Block them with a firewall.
+With nginx, allow image uploads larger than 1 MB, and send the original host to Garage, because S3 requests are signed for that host. Caddy does both by default.
+
+```nginx
+# In the API and Garage server blocks; at least ASSET_MAX_UPLOAD_BYTES
+client_max_body_size 20m;
+# In the Garage server block
+proxy_set_header Host $host;
+```
+
+Only the reverse proxy must reach ports `3000` and `3333`. Block them for other addresses with a firewall.
 
 ## Use the CLI and the SDK
 
@@ -94,4 +143,8 @@ git pull
 docker compose up -d --build
 ```
 
-The `migrate` service updates the database before the API starts. Back up the database before you update.
+The `migrate` service updates the database before the API starts. Back up the database before you update:
+
+```sh
+docker compose exec postgres pg_dump -U andesine andesine > backup.sql
+```
