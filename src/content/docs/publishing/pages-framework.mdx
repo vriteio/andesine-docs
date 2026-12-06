@@ -112,6 +112,16 @@ An `openapi` source reads an OpenAPI 3.0 or 3.1 spec, from a file or an HTTPS UR
 
 ## Pages for AI agents
 
+Pages also give tools to AI agents in the browser, with [WebMCP](https://github.com/webmachinelearning/webmcp): `get_docs_tree` and `get_page` read the docs, `search_docs` searches them when search is set, and `ask_docs` answers questions when `search.answers` is set. To turn the tools off, set `agents: { webmcp: false }`.
+
+To give the same tools on another page of the same origin, such as a landing page, call `loadWebMCPTools` with the URL of the site:
+
+```ts
+import { loadWebMCPTools } from "@andesine/pages/webmcp";
+
+await loadWebMCPTools("/docs/");
+```
+
 Each page has a Markdown version at its URL plus `index.md`. The site also has `llms.txt`, `llms-full.txt`, `sitemap.xml`, and a `skill.md` that tells AI agents what the docs cover. The page actions menu copies a page as Markdown or opens it in ChatGPT, Claude, or Perplexity.
 
 ## Deploy

@@ -451,12 +451,30 @@
         }
       ]
     },
+    "src/content/docs/workspace-administration/guests.mdx": {
+      "fragments": [
+        {
+          "name": "Content",
+          "from": "5ab548199db4cfe2",
+          "to": "0fdb8cacd5ae13a2",
+          "before": null,
+          "after": null
+        }
+      ],
+      "properties": [
+        {
+          "key": "description",
+          "label": "Description",
+          "after": null
+        }
+      ]
+    },
     "src/content/docs/workspace-administration/members-and-invitations.mdx": {
       "fragments": [
         {
           "name": "Content",
-          "from": "46db67864e8ee059",
-          "to": "6592f4b712ae9e20",
+          "from": "e4b1ee854a232546",
+          "to": "87d741f3a52dbc83",
           "before": null,
           "after": null
         }
@@ -491,8 +509,26 @@
       "fragments": [
         {
           "name": "Content",
-          "from": "ec954ec020f0a066",
+          "from": "dc9a12acec09281d",
           "to": "1f7fc370dc5582ff",
+          "before": null,
+          "after": null
+        }
+      ],
+      "properties": [
+        {
+          "key": "description",
+          "label": "Description",
+          "after": null
+        }
+      ]
+    },
+    "src/content/docs/workspace-administration/sharing.mdx": {
+      "fragments": [
+        {
+          "name": "Content",
+          "from": "746891969e953944",
+          "to": "13f432a1c572b34d",
           "before": null,
           "after": null
         }
@@ -511,6 +547,24 @@
           "name": "Content",
           "from": "dd844032e2b8c12a",
           "to": "841df0688aeb0192",
+          "before": null,
+          "after": null
+        }
+      ],
+      "properties": [
+        {
+          "key": "description",
+          "label": "Description",
+          "after": null
+        }
+      ]
+    },
+    "src/content/docs/writing/comments-and-suggestions.mdx": {
+      "fragments": [
+        {
+          "name": "Content",
+          "from": "8c74e8e72141fcf1",
+          "to": "33284daec16e8fc7",
           "before": null,
           "after": null
         }
@@ -645,6 +699,8 @@
     ],
     "workspace-administration": [
       "members-and-invitations",
+      "guests",
+      "sharing",
       "roles-and-permissions",
       "plans-and-billing",
       "account-and-security"
@@ -654,6 +710,7 @@
       "images",
       "elements",
       "collaboration-and-offline",
+      "comments-and-suggestions",
       "keyboard-shortcuts"
     ]
   }

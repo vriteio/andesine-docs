@@ -9,9 +9,9 @@ Extensions are TypeScript projects. The frontend is made of Solid.js views that 
 ## Create a project
 
 ```sh
-npx andesine extensions init hello --name acme/hello
+pnpm dlx andesine extensions init hello --name acme/hello
 cd hello
-npm install
+pnpm install
 ```
 
 The project has examples of the main features: element views, a block action, a panel that calls its backend, settings, and webhooks. The name has the form `scope/name`.
@@ -55,6 +55,8 @@ export default defineExtension({
 | Settings      | Settings that members fill in when they install the extension                 |
 | Webhooks      | Events that Andesine sends to your backend                                    |
 
+By default, guests don't see panels, pages, and block actions. To show one to guests, set `guests: true`. See [Guests in the reference](/docs/extensions/extension-reference/).
+
 ## Views
 
 Views are Solid components that use the components of `@andesine/extensions/solid`, such as `Stack`, `Text`, `Button`, `Section`, and `Setting`:
@@ -89,7 +91,7 @@ const client = createClient({ baseURL: EXTENSION_API_URL, fetch: apiFetch });
 const response = await backend.fetch("/publish", { method: "POST" });
 ```
 
-`backend.fetch` calls your backend with a short-lived token that the backend verifies with Andesine. The backend signs its own API requests with its private key; generate the key pair with `npx andesine extensions keys generate`. Only the public key goes into the project.
+`backend.fetch` calls your backend with a short-lived token that the backend verifies with Andesine. The backend signs its own API requests with its private key; generate the key pair with `pnpm exec andesine extensions keys generate`. Only the public key goes into the project.
 
 ## Develop locally
 
@@ -112,13 +114,13 @@ Change the origin to the address of your extension's backend. HTTP works only wh
 API keys cannot develop extensions, so sign in the CLI to the local instance:
 
 ```sh
-npx andesine --base-url http://localhost:43211 auth login
-npx andesine --base-url http://localhost:43211 --workspace ws_... extensions dev
+pnpm exec andesine --base-url http://localhost:43211 auth login
+pnpm exec andesine --base-url http://localhost:43211 --workspace ws_... extensions dev
 ```
 
-Start your extension's backend first, if it has one. `extensions dev` installs the extension for you only, and rebuilds and reloads it on each change. If a change asks for more permissions, approve it in **Settings → Extensions**. To send a sample event to a webhook, run `npx andesine extensions test-event <webhook> <type>`. Run `extensions dev --remove` to uninstall it.
+Start your extension's backend first, if it has one. `extensions dev` installs the extension for you only, and rebuilds and reloads it on each change. If a change asks for more permissions, approve it in **Settings → Extensions**. To send a sample event to a webhook, run `pnpm exec andesine extensions test-event <webhook> <type>`. Run `extensions dev --remove` to uninstall it.
 
-`npx andesine extensions build` checks the manifest and builds the extension into `dist/`.
+`pnpm exec andesine extensions build` checks the manifest and builds the extension into `dist/`.
 
 ## Publish to the registry
 
@@ -130,7 +132,7 @@ Extensions are published in the public registry at `extensions.andesine.app`, fr
   </Step>
 
   <Step title="Open a pull request">
-    Add the project to `extensions/<scope>/<name>` in the registry repository, with `package-lock.json`. For a new version, increase `version` in the manifest.
+    Add the project to `extensions/<scope>/<name>` in the registry repository, with `pnpm-lock.yaml`. The registry installs dependencies only with pnpm. For a new version, increase `version` in the manifest.
   </Step>
 
   <Step title="Pass the checks and the review">

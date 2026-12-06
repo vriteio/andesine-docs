@@ -1,0 +1,71 @@
+---
+title: Guests
+description: Give people outside your team, such as clients and freelancers,
+  access to selected collections.
+---
+
+![The Guests settings with the guest policy and the list of workspace guests](./guests.webp)
+
+Guests are people outside your team who need access to some of your content, such as clients, partners, or freelancers. A guest sees only the collections that you give them, and can read, comment, or edit there, as their role allows. Guests need the Pro plan.
+
+Go to **Settings → Guests** to manage guests. You need the **Manage** level of the **Members** permission.
+
+To share one entry with someone, you don't need a guest. See [Sharing](/docs/publishing/sharing/).
+
+## What guests can do
+
+- Guests see only their collections and the entries in them. Search, Ask AI, and paths start at these collections.
+- In each collection, a guest has a role. Only the role's **Content** permission applies: **View** reads, **Comment** adds comments and suggestions, and **Manage** also edits entries.
+- Guests can't create, move, delete, or publish entries, and can't restore versions.
+- Guests see only their personal settings, and only the extensions that support guests.
+- AI apps and the CLI that a guest connects have the guest's access.
+
+A person can be a guest in one workspace and a member of another.
+
+## Invite a guest
+
+![The guest invitation with the collections that the guest can access, each with a role.](./guest-invite.webp)
+
+1. In **Settings → Guests**, select **Invite guest**.
+2. Select the **Invitation type**: **Email** sends one invitation, **Link** creates a link that one person can use, and **Bulk** sends an invitation to each address in a list.
+3. In **Access control**, add the collections under **Collection access**, each with a role. The guest also gets access to the collections inside them.
+4. Optionally, add the guest to **Groups**. Group access applies to the guest.
+5. Select **Send invitation** or **Create invite link**.
+
+Pending invitations show in **Guest invitations**. They work as [member invitations](/docs/workspace-administration/members-and-invitations/).
+
+### Restricted collections
+
+A [restricted collection](/docs/organizing-content/collections-and-entries/) needs its own grant, also when it is inside a collection that the guest can access. Add it under **Restricted collections**. A restricted collection inside it needs its own grant too.
+
+## Manage a guest
+
+![A guest's settings with the status, the last visit, and the collections that the guest can access.](./guest-manage.webp)
+
+Select **Manage access** next to a guest, change the settings, and select **Save changes**:
+
+- **Status**: **Active** or **Deactivated**. A deactivated guest has no access and is not a guest seat.
+- **Last active**: the guest's last visit to the workspace.
+- **Groups** and **Access control**: the guest's groups and collections.
+
+To remove guests, select **Remove**. They lose access at once. The content that they wrote stays in the workspace.
+
+## Inactive guests
+
+With **Auto-deactivation** on (the default), guests without activity for 30 days are deactivated and stop being guest seats.
+
+**Returning guests** sets what happens when a deactivated guest comes back:
+
+- **Reactivate automatically** (the default): the guest gets access again on their next visit.
+- **Require approval**: the guest sees **Request access**. Members with the **Members** permission get an email, and the request shows as **Access requested**. To restore the access, set the guest's **Status** to **Active**.
+
+A guest that you deactivate yourself stays deactivated until you reactivate them.
+
+## Members and guests
+
+- **Make member** gives a guest a role in the workspace. The guest needs a seat. Their access to collections that are not restricted is removed, because the role gives it.
+- **Make guest**, next to a member in **Settings → Members**, makes a member a guest. Then give them collections in **Manage access**.
+
+## Billing
+
+Each active guest is a guest seat at $6 USD a month. Guest seats are billed as member seats: a new guest is charged a prorated amount for the rest of the month, and deactivated or removed guests stop counting from the next month. See [Plans and billing](/docs/workspace-administration/plans-and-billing/).

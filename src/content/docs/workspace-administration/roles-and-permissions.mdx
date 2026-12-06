@@ -4,7 +4,7 @@ description: Use the default roles, create custom roles, and give roles in
   restricted collections.
 ---
 
-Each member has one role in the workspace. The role sets what the member can see and change. Go to **Settings → People → Roles & permissions** to manage roles. Custom roles need the Pro plan.
+Each member has one role in the workspace. The role sets what the member can see and change. Go to **Settings → Roles** to manage roles. Custom roles need the Pro plan.
 
 ## Default roles
 
@@ -21,11 +21,12 @@ You can edit the Developer and Editor roles, or delete them.
 
 ## Permissions
 
-A custom role has a level for each permission: **None**, **View**, or **Manage**. Content, Publishing, Extensions, Members, Roles, and Workspace have only **View** and **Manage**, so all members can see them.
+A custom role has a level for each permission: **None**, **View**, or **Manage**. Content, Publishing, Extensions, Members, Roles, and Workspace have only **View** and **Manage**, so all members can see them. Content also has **Comment**: the member can comment and suggest edits, but not edit entries.
 
 | Permission                 | Manage lets the member                                               |
 | -------------------------- | -------------------------------------------------------------------- |
 | **Content**                | Create, edit, and delete entries and collections                     |
+| **Sharing**                | Share entries with people outside the workspace, by link or email    |
 | **Publishing**             | Enable publishing and manage publishing channels                     |
 | **Restricted collections** | View restricted content and manage restriction boundaries            |
 | **API keys**               | View or manage workspace API credentials                             |
@@ -36,12 +37,12 @@ A custom role has a level for each permission: **None**, **View**, or **Manage**
 | **Roles**                  | Manage custom roles within your own permissions                      |
 | **Workspace**              | Manage workspace settings                                            |
 
-![The role editor with a permission level selected for each permission.](./role-settings.webp)
+![The role editor with a permission level selected for each permission.](./edit-role.webp)
 
 ## Create a role
 
 1. Select **Create role**.
-2. Type a name, such as `Content manager`.
+2. Type a name, such as `Reviewer`.
 3. Set the level of each permission, and select **Create role**.
 
 You cannot give a role more permissions than your own role has.
@@ -51,6 +52,10 @@ When you delete a role, its members and pending invitations move to the **Viewer
 ## Roles in restricted collections
 
 A [restricted collection](/docs/organizing-content/collections-and-entries/) is visible only to members whose role has the **Restricted collections** permission, and to the members and groups that you add to it. When you add a member or a group to a restricted collection, you give them a role for that collection only. For example, a Viewer in the workspace can be an Editor in one restricted collection.
+
+## Roles of guests
+
+[Guests](/docs/workspace-administration/guests/) have no role in the workspace. They get a role in each collection that you give them, and only the role's **Content** permission applies.
 
 ## Apps and keys
 

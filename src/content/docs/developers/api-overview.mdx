@@ -35,9 +35,11 @@ Keys belong to one workspace. With an OAuth token, send the workspace ID in the 
 
 Go to **Settings → API → Credentials**. You need a role with the **API keys** permission.
 
-**Secret keys:** select the access to each area: **None**, **Read**, or **Write** for Collections, Entries, Versions, Publishing, People, Roles, and Webhooks, and whether the key can use **AI answers**. Give each key only the access that it needs. Keep secret keys on servers; never put them in browser code.
+**Secret keys:** select the access to each area: **None**, **Read**, or **Write** for Collections, Entries, Versions, Publishing, People, Roles, and Webhooks, and whether the key can use **AI answers**, **Comments** (comment and suggest edits), and **Sharing** (share entries by link or email). Comments and Sharing need read access to Entries. Give each key only the access that it needs. Keep secret keys on servers; never put them in browser code.
 
 **Publishable keys:** select the **Collections** that the key can read, the **Allowed origins** of your sites, such as `https://docs.example.com`, and whether it can use **AI answers**. Browsers can use the key only on its origins. Requests without an `Origin` header, such as a site build on a server, are allowed. `localhost` is always allowed.
+
+**Restricted collections:** when the workspace has restricted collections, **Restricted access** sets which ones a secret key can read, with their subcollections. **All** also covers collections that are restricted later. A restricted collection inside a selected one needs its own selection.
 
 The key is shown once after you create it. Select **Copy key** and store it safely. To replace a key, select **Rotate key** and choose when the old key stops working: now, or after 1 hour, 24 hours, or 7 days.
 

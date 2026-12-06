@@ -13,6 +13,8 @@ Each workspace has its own plan. Go to **Settings → Billing** to see the plan,
 | Price                                        | $0                         | $12 per seat each month         |
 | Members                                      | Up to 3, all admins        | Unlimited                       |
 | Custom roles, groups, restricted collections | No                         | Yes                             |
+| Comments, suggestions, and sharing           | Yes                        | Yes                             |
+| Guests                                       | No                         | $6 per guest each month         |
 | API calls each month                         | 50,000                     | 150,000 for each seat           |
 | AI credits each month                        | 5,000                      | 15,000 for each seat            |
 | Version history                              | 7 days                     | 30 days                         |
@@ -20,7 +22,7 @@ Each workspace has its own plan. Go to **Settings → Billing** to see the plan,
 | Hosted sites                                 | With a "Powered by" credit | Custom domains, no credit       |
 | GitHub Sync                                  | Public repositories        | Public and private repositories |
 
-On the Pro plan, each member is a seat. The included API calls and AI credits of all seats are shared by the whole workspace. Usage over the included amount costs $1 for each 50,000 API calls and $1 for each 5,000 AI credits.
+On the Pro plan, each member is a seat, and each active guest is a guest seat. The included API calls and AI credits of all seats are shared by the whole workspace. Usage over the included amount costs $1 for each 50,000 API calls and $1 for each 5,000 AI credits.
 
 On the Free plan, the limits are hard limits. When the workspace reaches one, the API or AI answers stop until the next month.
 
@@ -39,6 +41,8 @@ Select **Upgrade** and complete the checkout. The subscription renews on the fir
 
 When you add members, Andesine adds seats to the subscription and charges a prorated amount for the rest of the month. Apps and AI agents never use a seat. When you remove members, the seats are removed from the next month. You get no refund for the current month.
 
+Guest seats work the same way. Each active [guest](/docs/workspace-administration/guests/) is a guest seat at $6 a month. Deactivated guests are not guest seats, so they stop counting from the next month. The **Billing** page shows member seats and guest seats as separate lines.
+
 ## Spending limit
 
 Usage over the included amount is billed at the end of the month. In the **Spending** section, select **Set limit** and type a monthly amount. When the workspace reaches the limit, the API stops and Ask AI shows **Spending limit reached** until the next month or until you raise the limit. With no limit, all usage is billed.
@@ -55,6 +59,7 @@ When a workspace moves to Free:
 
 - The Free limits apply.
 - Pending invitations are revoked.
+- Guests stay in the workspace, but can't open it. After a new upgrade, they get access again and are guest seats again.
 - Automatic versions older than 7 days are deleted.
 - Custom domains of hosted sites stop working. They work again after you upgrade.
 

@@ -1,0 +1,47 @@
+---
+title: Comments and suggestions
+description: Comment on text and blocks, suggest edits, and apply or resolve them.
+---
+
+![An entry with a comment and suggested edit, with the editor mode menu opened.](./comments-suggestions.webp)
+
+Comments let your team discuss an entry without changing it. Suggestions propose edits that an editor applies or rejects. To comment, you need a role with the **Comment** or **Manage** level of the **Content** permission. See [Roles and permissions](/docs/workspace-administration/roles-and-permissions/).
+
+## Add a comment
+
+- **On text:** select the text, then select **Comment** in the toolbar that opens.
+- **On a block:** open the block menu and select **Comment**.
+- **In the panel:** open the **Comments** tab in the right panel and select **Add comment**.
+
+Type the comment and press Enter, or select **Send**. Comments support bold, italic, strikethrough, code, and links. To reply, open the thread and type in **Reply...**.
+
+The thread title shows what it is about: the quoted text, the block, or the suggested change. When the text or the block changes, the thread shows **Outdated**, or **Removed** when it is gone.
+
+## Suggest edits
+
+Use the **Mode** menu in the editor toolbar:
+
+- **Editing**: your changes go into the entry. Members who can only comment see **Commenting** here.
+- **Suggesting**: your changes become suggestions. This is the default mode for members who can only comment.
+
+In the text, suggested additions are green and underlined, and suggested deletions are red and struck through. Select a suggestion to open its thread. To hide them while you read, select **Hide suggestions** in the **Mode** menu.
+
+## Apply, reject, and resolve
+
+Members who can edit the entry select **Apply** to write a suggestion into the entry, or **Reject** to close it. Applying keeps the edits made since the suggestion; it fails only when both change the same words.
+
+Select **Resolve** to close a discussion, and **Reopen** to open it again. A suggestion that no longer applies, because its text changed, closes as **Outdated**, and opens again when it applies again.
+
+The **Open** and **Resolved** filter at the top of the panel shows the open or the closed threads.
+
+## Edit and delete
+
+In the thread menu, select **Edit comment** to change your own comment, or **Delete comment** to delete it. Members who can resolve threads can also delete other comments. Deleting the first comment of a thread deletes the whole thread.
+
+## Comments from outside the workspace
+
+People you [share an entry](/docs/publishing/sharing/) with can comment and suggest when the share allows it. Their comments show as **Name (visitor)**, or **Anonymous (visitor)**. They can't resolve or apply suggestions.
+
+## AI apps and the API
+
+AI apps can read comments, comment, and suggest edits with the `list_comments`, `add_comment`, and `suggest_edit` tools, and can mention members. See [Tools, resources, and prompts](/docs/ai-agents/tools-resources-and-prompts/). The API has the same operations in `comments`, and sends `comment.*` [webhook events](/docs/developers/webhooks/).

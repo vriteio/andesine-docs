@@ -3,20 +3,28 @@ title: Members and invitations
 description: Invite people to a workspace, change their roles, and remove members.
 ---
 
-Go to **Settings → People** to manage who has access to the workspace. To invite or remove members, you need the **Manage** level of the **Members** permission.
+Go to **Settings → Members** to manage who has access to the workspace. To invite or remove members, you need the **Manage** level of the **Members** permission. To give people outside your team access to some collections only, see [Guests](/docs/workspace-administration/guests/).
 
-![The People settings with the list of workspace members, pending invitations, and the Invite member button.](./people-settings.webp)
+![The Members settings with the list of workspace members, pending invitations, and the Invite member button.](./members.webp)
 
 ## Invite a member
 
+![The member invitation with the invitation type, the email address, and the role.](./invite-member.webp)
+
 1. Select **Invite member**.
-2. Type the **Email address** of the person.
+2. Select the **Invitation type**:
+   - **Email** sends one invitation by email.
+   - **Link** creates a link that one person can use.
+   - **Bulk** sends an invitation to each address. Separate the addresses with commas or new lines.
 3. Select the **Role** that they get when they accept. You can select only roles within your own permissions.
-4. Send the invitation.
+4. Optionally, add them to **Groups**, and give them **Restricted collections**, each with its own role.
+5. Select **Send invitation** or **Create invite link**.
 
 Andesine emails an invitation link. You can also select **Copy invite link** and send the link yourself. The person signs in or creates an account, and joins the workspace when they open the link.
 
-The invitation must be accepted by the account with the invited email address. If it was sent to another address, the person sees **Sign in to the invited account**.
+An email invitation must be accepted by the account with the invited email address. If it was sent to another address, the person sees **Sign in to the invited account**. A link invitation has no email address: the first person who signs in and opens it joins, and then the link stops working.
+
+A workspace can send up to 100 invitations each hour.
 
 <Callout type="note">
   On the Free plan, a workspace can have up to 3 members, including pending invitations, and every member is an admin. The Pro plan has no member limit and supports all roles. See [Plans and billing](/docs/workspace-administration/plans-and-billing/).
@@ -36,12 +44,20 @@ An invitation expires after 7 days. Expired invitations are removed from the **I
 
 Select **Set role** next to a member. The change applies at once. A workspace must always have at least one admin. See [Roles and permissions](/docs/workspace-administration/roles-and-permissions/).
 
+To change a member's groups or restricted collections, select **Manage access**.
+
+## Make a member a guest
+
+Select **Make guest** next to a member. The member becomes a [guest](/docs/workspace-administration/guests/), with access only to the collections that you give them. This needs the Pro plan.
+
 ## Remove a member
 
 Select **Remove** next to a member. They lose access to the workspace at once. The content that they wrote stays in the workspace.
 
 ## Groups
 
-Groups give many members the same role in [restricted collections](/docs/organizing-content/collections-and-entries/). Go to **Settings → People → Groups** and select **Create group**. Add members and pending invitations; invited people join the group when they accept.
+Groups give many members and guests the same role in collections. Go to **Settings → Groups** and select **Create group**. Add members, guests, and pending invitations; invited people join the group when they accept.
 
-Deleting a group removes its access to restricted collections. The members stay in the workspace.
+For members, a group gives roles in [restricted collections](/docs/organizing-content/collections-and-entries/). For guests, a group also gives access to the collections that it has.
+
+Deleting a group removes its access to collections. The members stay in the workspace.

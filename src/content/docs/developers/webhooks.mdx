@@ -17,30 +17,37 @@ Go to **Settings → API → Webhooks** and create a webhook. You need a role wi
 | Events      | The events that the webhook sends                                                                 |
 | Data access | The collections and channels that the webhook reports, and whether it includes restricted content |
 
+In **Data access**, **Include restricted content** sends events for all restricted collections, also ones restricted later. Without it, check the restricted collections in **Collections**; a restricted collection inside a checked one needs its own check.
+
 After you save, Andesine shows the signing secret (`whsec_...`) once. Store it in your server's secret storage.
 
-![The webhook form with the URL, the selected events, and the data access settings.](./webhook-settings.webp)
+![The webhook form with the URL, the selected events, and the data access settings.](./create-webhook.webp)
 
 You can also manage webhooks with the API and the [SDK](/docs/developers/sdk/) (`client.webhooks`), and send a test event with `webhooks.sendTest`.
 
 ## Events
 
-| Event                         | Sent when                                      |
-| ----------------------------- | ---------------------------------------------- |
-| `entry.created`               | An entry is created                            |
-| `entry.updated`               | An entry is renamed or its details change      |
-| `entry.content_saved`         | The content of an entry is saved               |
-| `entry.moved`                 | An entry is moved                              |
-| `entry.deleted`               | An entry is deleted                            |
-| `entry.restored`              | A deleted entry is restored                    |
-| `collection.created`          | A collection is created                        |
-| `collection.updated`          | A collection is renamed or its settings change |
-| `collection.moved`            | A collection is moved                          |
-| `collection.deleted`          | A collection is deleted                        |
-| `collection.restored`         | A deleted collection is restored               |
-| `publishing.channel_advanced` | New content is published to a channel          |
-| `publishing.channel_created`  | A channel is created                           |
-| `publishing.channel_deleted`  | A channel is deleted                           |
+| Event                         | Sent when                                               |
+| ----------------------------- | ------------------------------------------------------- |
+| `entry.created`               | An entry is created                                     |
+| `entry.updated`               | An entry is renamed or its details change               |
+| `entry.content_saved`         | The content of an entry is saved                        |
+| `entry.moved`                 | An entry is moved                                       |
+| `entry.deleted`               | An entry is deleted                                     |
+| `entry.restored`              | A deleted entry is restored                             |
+| `comment.created`             | A thread is started, or a reply is added                |
+| `comment.updated`             | A comment or a suggested change is edited               |
+| `comment.deleted`             | A comment is deleted (the first one deletes the thread) |
+| `comment.thread_resolved`     | A thread is resolved, applied, or outdated              |
+| `comment.thread_reopened`     | A thread is reopened                                    |
+| `collection.created`          | A collection is created                                 |
+| `collection.updated`          | A collection is renamed or its settings change          |
+| `collection.moved`            | A collection is moved                                   |
+| `collection.deleted`          | A collection is deleted                                 |
+| `collection.restored`         | A deleted collection is restored                        |
+| `publishing.channel_advanced` | New content is published to a channel                   |
+| `publishing.channel_created`  | A channel is created                                    |
+| `publishing.channel_deleted`  | A channel is deleted                                    |
 
 To rebuild a site after each publish, use `publishing.channel_advanced`.
 

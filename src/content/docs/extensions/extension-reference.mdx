@@ -113,6 +113,18 @@ A right panel with the `collection` context receives `{ collectionID, entryID? }
 
 Keep panels short. Show status as `Item` rows in an `ItemGroup`, and link to pages with `Navigation`.
 
+## Guests
+
+[Guests](/docs/workspace-administration/guests/) see the element views of an extension, and only the surfaces with `guests: true`: block actions, right panels, and pages with the `collection` or `entry` context.
+
+```ts
+panels: [{ id: "export", side: "right", name: "Export", icon: "i-lucide:download", context: "entry", guests: true, view: View.ExportPanel }]
+```
+
+- A page for guests can't use `when.storage`, and a sub-page for guests needs a parent for guests.
+- Guests can't read or write the storage of the extension. Their API calls have the guest's own access.
+- The backend's verified session has `member.guest`. The backend's own API calls use the extension's access, so pass `checks` for the collections that a guest acts on to `verifySession`, and refuse the request when a check fails.
+
 ## Host actions
 
 These functions ask Andesine to do an action for the extension:
