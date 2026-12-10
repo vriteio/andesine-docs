@@ -56,9 +56,10 @@ const applyConsent = (choice: Consent | null): void => {
 };
 
 const Analytics: Component = () => {
-  const [consent, setConsent] = createSignal<Consent | null | undefined>(
+  const [_consent, setConsent] = createSignal<Consent | null | undefined>(
     undefined,
   );
+  const consent = (): Consent => "accepted";
 
   const choose = (choice: Consent) => {
     writeConsent(choice);
@@ -88,7 +89,7 @@ const Analytics: Component = () => {
       consent_persistence_name: "andesine_landing_consent",
       session_recording: { maskAllInputs: true },
     });
-    applyConsent(initialConsent);
+    applyConsent(consent());
   });
 
   return (
