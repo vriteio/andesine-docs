@@ -89,11 +89,11 @@ const Analytics: Component = () => {
   return (
     <Show when={consent() === null}>
       <Card
-        class="fixed bottom-3 left-3 right-3 z-80 flex flex-col gap-3 rounded-xl bg-white p-3 shadow-lg md:right-auto md:w-72"
+        class="fixed bottom-3 left-3 right-3 z-80 flex flex-col gap-3 rounded-xl bg-base-0 p-3 shadow-lg md:right-auto md:w-72"
         role="dialog"
         aria-label="Cookie preferences"
       >
-        <p class="m-0 text-sm leading-5 text-gray-500">
+        <p class="m-0 text-sm leading-5 text-base-500">
           We use cookies to improve Andesine. <br /> Read the{" "}
           <a
             class="font-medium underline"
@@ -107,7 +107,7 @@ const Analytics: Component = () => {
         </p>
         <div class="flex gap-2">
           <IconButton
-            class="bg-gray-50"
+            class="bg-base-50"
             icon="i-lucide:x"
             aria-label="Decline"
             onClick={() => choose("declined")}

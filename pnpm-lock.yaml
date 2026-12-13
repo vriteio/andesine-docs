@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@andesine/pages':
-        specifier: 0.12.0
-        version: 0.12.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.12.1
+        version: 0.12.1(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
       '@andesine/ui':
         specifier: 0.12.0
         version: 0.12.0(solid-js@1.9.18)
@@ -88,8 +88,8 @@ packages:
     resolution: {integrity: sha512-UEuzagKNzndLezdbcHtE0k06iA8SQXTk+rr07kHdnv7QdwSas2SSkt4/giA7qG0V3sULI97pQBAtwswWhygbYQ==}
     engines: {node: '>=22'}
 
-  '@andesine/pages@0.12.0':
-    resolution: {integrity: sha512-ulVRCSddwbsbk+IHaRHOU99REmzcHDFKKtA57RTa5mnsKThfh2o0nvh+uPan3ClZNed5ZvSlNmCEF9V7WArrzw==}
+  '@andesine/pages@0.12.1':
+    resolution: {integrity: sha512-4rFE5zu7TiJLxgibUdd7t+Yoo/QrhJQt9VwbtCGMjd0UFFyzcIO5LLdQ1GuJozD5LvTsWJc0vYfSnrUnoWep2A==}
     engines: {node: '>=24'}
     peerDependencies:
       '@resvg/resvg-js': ^2.6.2
@@ -102,8 +102,8 @@ packages:
       satori:
         optional: true
 
-  '@andesine/sdk@0.11.0':
-    resolution: {integrity: sha512-0nz2M6L4yATgJs18Pq7SdiOf30dJqOBBtOjVL40DaqDUwAV0RBG3wDJ7uZk4tIX+zQTb2SWBZQuUPmQyxDhG5Q==}
+  '@andesine/sdk@0.17.0':
+    resolution: {integrity: sha512-iL+HGKpO/ystTyF2SCwRLrYEkISnMkjrVqh8BeWs0skVjY8sH2g+we/NP3syQlGxl4wrhwSgzlVhX0XSpdUaeA==}
     engines: {node: '>=22'}
 
   '@andesine/ui@0.12.0':
@@ -479,11 +479,20 @@ packages:
   '@iconify-json/lucide@1.2.152':
     resolution: {integrity: sha512-OQTsOaQ+kD8yhy5EATMD5QHe5O+XJVibExdaRCaXP3hvNPNkn6wVUcTrGA16yU2luqe0ImE4qP74WBK8JuwwNA==}
 
+  '@iconify-json/lucide@1.2.165':
+    resolution: {integrity: sha512-S0nKm59gQlAkDFmda2PTUMWJG+QytmeEUULwhlGKTCxdm4Q8S9/bnNN9GF26GR253h/u5RUEWaYkR0WclW3AcA==}
+
   '@iconify-json/simple-icons@1.2.101':
     resolution: {integrity: sha512-MXJkMZDancJ/9I+Bgdthi9kXvn3AwWStxoTHwEPwAFQ9kMLBASO1BSstg52fNtjXeizm1Wi91R+QnWxNGkWHPQ==}
 
+  '@iconify-json/simple-icons@1.2.106':
+    resolution: {integrity: sha512-vN9TaRtJC/tF+reZQplrgRjHn3M88End8R0+vX6Oe+eY9j+MkM+PZoLKOe/F3azT3F4mMeYZUCcMzIC66uSrSA==}
+
   '@iconify-json/tabler@1.2.43':
     resolution: {integrity: sha512-EKhyOj6nASi25ZjuRpEhPL1fwiKVtg/e/VX6v6X3FPKpjG9og26ypW8ItnWYSTn6fdNuQe3VPeyuThWlP6QuWw==}
+
+  '@iconify-json/tabler@1.2.50':
+    resolution: {integrity: sha512-PjkMCVgS7kQRFA03ZnvY7yU8HcbwLNF6IcUTYlwK8tVFSdvLsPAtM0EbF3s4aS851HLnFJK7Q8gN3d/2H8npYg==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -3352,13 +3361,13 @@ snapshots:
       - react
       - supports-color
 
-  '@andesine/pages@0.12.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@andesine/pages@0.12.1(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@andesine/converters': 0.11.0
-      '@andesine/sdk': 0.11.0
-      '@iconify-json/lucide': 1.2.152
-      '@iconify-json/simple-icons': 1.2.101
-      '@iconify-json/tabler': 1.2.43
+      '@andesine/sdk': 0.17.0
+      '@iconify-json/lucide': 1.2.165
+      '@iconify-json/simple-icons': 1.2.106
+      '@iconify-json/tabler': 1.2.50
       '@iconify/utils': 3.1.7
       '@scalar/json-magic': 0.18.0
       '@scalar/openapi-parser': 0.29.20
@@ -3379,7 +3388,7 @@ snapshots:
       - react
       - supports-color
 
-  '@andesine/sdk@0.11.0':
+  '@andesine/sdk@0.17.0':
     dependencies:
       '@orpc/standard-server': 1.14.14
       openapi-fetch: 0.17.0
@@ -3905,11 +3914,23 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
+  '@iconify-json/lucide@1.2.165':
+    dependencies:
+      '@iconify/types': 2.0.0
+
   '@iconify-json/simple-icons@1.2.101':
     dependencies:
       '@iconify/types': 2.0.0
 
+  '@iconify-json/simple-icons@1.2.106':
+    dependencies:
+      '@iconify/types': 2.0.0
+
   '@iconify-json/tabler@1.2.43':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/tabler@1.2.50':
     dependencies:
       '@iconify/types': 2.0.0
 
