@@ -235,24 +235,6 @@
         }
       ]
     },
-    "src/content/docs/getting-started/introduction.mdx": {
-      "fragments": [
-        {
-          "name": "Content",
-          "from": "0c9fdc2faa6be048",
-          "to": "ad868917e5cfbe9f",
-          "before": null,
-          "after": null
-        }
-      ],
-      "properties": [
-        {
-          "key": "description",
-          "label": "Description",
-          "after": null
-        }
-      ]
-    },
     "src/content/docs/getting-started/quickstart.mdx": {
       "fragments": [
         {
@@ -681,7 +663,6 @@
       "extension-reference"
     ],
     "getting-started": [
-      "introduction",
       "quickstart",
       "core-concepts"
     ],
