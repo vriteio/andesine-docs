@@ -80,12 +80,6 @@ const Analytics: Component = () => {
       ui_host: "https://us.posthog.com",
       advanced_disable_feature_flags: true,
       cross_subdomain_cookie: true,
-      // Cookieless mode would clear a signed-in user's identity, which the app shares.
-      ...(!identified && {
-        cookieless_mode: "on_reject",
-        opt_out_capturing_by_default: true,
-      }),
-      // The landing page's key, so one choice applies to both and never changes the app's tracking.
       consent_persistence_name: "andesine_landing_consent",
       session_recording: { maskAllInputs: true },
     });
