@@ -1,6 +1,8 @@
 {
   "title": "AI agents",
   "pages": [
+    "ande",
+    "agent-notes-and-commands",
     "connect-an-ai-app",
     "local-server-and-plugin",
     "tools-resources-and-prompts"

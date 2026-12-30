@@ -1,0 +1,53 @@
+---
+title: Agent notes and commands
+description: Give Ande and your AI apps shared rules and facts, and save
+  requests that your team uses again.
+---
+
+Each workspace has notes for AI agents. [Ande](/docs/ai-agents/ande/) and the AI apps that you [connect](/docs/ai-agents/connect-an-ai-app/) read them before they write, so you give a rule only once.
+
+The notes are entries in the hidden **.Agent** collection. They are never published.
+
+## See the notes
+
+Open the menu at the top of the explorer and select **Show hidden collections**. Then open **.Agent**:
+
+| Place       | Content                                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `Workspace` | Rules and facts for all work, one entry for each subject. `General` has everything that fits no other entry |
+| `Entries`   | Notes about one entry, such as its purpose, its sources, and what you decided about it                      |
+| `Commands`  | Requests to Ande that everybody can use again                                                               |
+
+## Add a rule
+
+Tell Ande or your AI app the rule, for example "We always write sign in, not log in". The agent saves it in the notes. You can also open an entry in **Workspace** and edit it.
+
+Good notes are short:
+
+- Write one rule or fact in each line.
+- If a rule is only for a time, end the line with the date, such as `(until 2027-01-31)`. Agents ignore the line after that date.
+- Do not add passwords, keys, or personal data. All members can read the notes.
+
+Ande also saves useful facts and decisions by itself after an answer. If a note is wrong, change it or delete it.
+
+Your request always comes before a note. A note says how to do a task, and never makes the task bigger.
+
+## Saved commands
+
+A saved command is a request to Ande with a name. The commands show below the field when you ask Ande in an entry. Type to filter them, or use the arrow keys and Enter.
+
+A workspace starts with these commands:
+
+- **Draft this entry**
+- **Make it shorter**
+- **Fix spelling and grammar**
+
+To add one, ask Ande, for example "Save a command that checks this page against our style rules". You can also edit the `Commands` entry. Each level 2 heading is a name, and the text below it is the request:
+
+```md
+## Check the style
+
+Check this text against our style rules, and fix what does not follow them.
+```
+
+All members share the commands. AI apps can run them too, when you give the name of the command.

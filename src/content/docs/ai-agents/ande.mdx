@@ -1,0 +1,95 @@
+---
+title: Ande
+description: Ask Ande, the assistant in Andesine, to find, write, edit, and
+  organize content.
+---
+
+Ande is the AI assistant in Andesine. It answers questions about your content, writes and edits entries, and organizes your workspace. Ande works with your permissions: it reads and changes only what you can.
+
+All members can ask Ande. Guests and visitors can't. To use another AI app with your workspace, see [Connect an AI app](/docs/ai-agents/connect-an-ai-app/).
+
+## Where to ask
+
+| Place       | Use it to                                      | Who sees it                        | How Ande changes text |
+| ----------- | ---------------------------------------------- | ---------------------------------- | --------------------- |
+| Search (⌘K) | Ask questions, and work on the whole workspace | Only you                           | Edits the entries     |
+| The editor  | Write or edit at one place in an entry         | Only you                           | Edits the entry       |
+| Comments    | Work on an entry with your team                | Everyone who can read the comments | Suggests edits        |
+
+Ande also suggests text while you write. See [Text suggestions](/docs/writing/editor/#text-suggestions).
+
+### In search
+
+Press ⌘K, type your request, and select **Ask Ande**. Type `?` first to show only Ande and your conversations.
+
+Ande knows which entry is open, so you can write "shorten this page".
+
+### In the editor
+
+Do one of these:
+
+- Type `/` and select **Ask Ande**.
+- Type `@Ande`.
+- Select text, then select **Ask Ande** in the toolbar that opens.
+- Open the menu of a block and select **Ask Ande**.
+
+The field opens below the text, and "this" in your request means the text that you selected. The list below the field has your recent conversations about the entry and the [saved commands](/docs/ai-agents/agent-notes-and-commands/#saved-commands) of the workspace.
+
+Press Esc to close the field. Ande continues to work, and you get a notification when the answer is ready.
+
+### In comments
+
+Mention `@Ande` in a comment. Ande replies in the thread, and adds changes as suggestions that you can apply or reject. To get a direct edit, ask for it clearly, for example "just change it".
+
+After the first mention, Ande follows the thread and answers new comments that are meant for it. A comment that mentions only other people is not for Ande. If an answer uses content that not all readers can see, it shows **Visible only to you**.
+
+## What you can ask
+
+- **Questions about your content:** "What do our docs say about refunds?" The answer has numbered sources that link to the entries.
+- **Writing:** "Draft a setup guide from our API notes."
+- **Edits:** "Use the word workspace instead of project on this page."
+- **Structure:** "Create a collection for release notes with a date and a version."
+- **Publishing and sharing:** "What is not published yet?"
+- **The app:** "Open the settings for API keys" or "How do I add a custom domain?"
+- **Web pages:** add a link to a public page, and Ande reads it. Ande can't search the web.
+
+Ande can use the images that are in your workspace, but it can't add new ones. Ande can make mistakes, so check important answers in their sources.
+
+## Review and confirm changes
+
+Ande makes most changes at once. Before its first edit of an entry, it saves a version. The answer lists the changed entries. Select **Review** to compare an entry with that version, and use [Versions](/docs/organizing-content/versions/) to restore it.
+
+Some changes wait below the answer until you confirm them:
+
+- Publishing, unpublishing, and discarding unpublished changes.
+- Sharing an entry or removing a share.
+- Deleting entries, collections, or comments.
+- Changing the schema of an existing collection.
+- Moves and restores that can remove content.
+
+Check the change, then select its button to apply it, or **Dismiss**. If you send a new request while a schema change waits, that change is dismissed.
+
+## Conversations
+
+Conversations in search and in the editor are private. Admins can't see them in Andesine. Andesine deletes a conversation 30 days after its last message.
+
+- To continue a conversation, press ⌘K, type `?`, and select it.
+- To add a request while Ande works, send it. It waits until the current answer is ready.
+- To stop an answer, select **Stop**. Changes that Ande already made stay.
+- To go back, select **Rewind to here** on one of your messages. This removes the later messages, but not the changes in entries.
+- To delete a conversation, open it and select **Delete conversation**.
+
+A new conversation does not know the earlier ones. Ande keeps rules and facts that are useful later in the [agent notes](/docs/ai-agents/agent-notes-and-commands/).
+
+## Credits
+
+A request to Ande uses 20 AI credits. Failed and stopped requests and text suggestions are free. See [Plans and billing](/docs/workspace-administration/plans-and-billing/).
+
+## Data and privacy
+
+Andesine sends your request and the content that Ande reads to an AI model. The companies that run the models do not store this data or train their models with it. To find problems and improve Ande, Andesine keeps the requests and answers for 30 days. See the [privacy policy](https://andesine.app/privacy) for all details.
+
+## Turn off Ande
+
+- **For the workspace:** go to **Settings → General → Assistant** and set **Ande** to **Off**. This also turns off text suggestions for all members. You need the permission to manage the workspace.
+- **Only text suggestions, for you:** go to **Settings → Personal → Writing** and set **Text suggestions** to **Off**.

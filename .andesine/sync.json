@@ -1,6 +1,42 @@
 {
   "version": 1,
   "files": {
+    "src/content/docs/ai-agents/agent-notes-and-commands.mdx": {
+      "fragments": [
+        {
+          "name": "Content",
+          "from": "282da56424b62550",
+          "to": "f6797861e237b812",
+          "before": null,
+          "after": null
+        }
+      ],
+      "properties": [
+        {
+          "key": "description",
+          "label": "Description",
+          "after": null
+        }
+      ]
+    },
+    "src/content/docs/ai-agents/ande.mdx": {
+      "fragments": [
+        {
+          "name": "Content",
+          "from": "6736feaee7d09360",
+          "to": "48eab610ce02c814",
+          "before": null,
+          "after": null
+        }
+      ],
+      "properties": [
+        {
+          "key": "description",
+          "label": "Description",
+          "after": null
+        }
+      ]
+    },
     "src/content/docs/ai-agents/connect-an-ai-app.mdx": {
       "fragments": [
         {
@@ -663,6 +699,8 @@
       "self-hosting"
     ],
     "ai-agents": [
+      "ande",
+      "agent-notes-and-commands",
       "connect-an-ai-app",
       "local-server-and-plugin",
       "tools-resources-and-prompts"
