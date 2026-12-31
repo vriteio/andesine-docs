@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@andesine/pages':
-        specifier: 0.12.1
-        version: 0.12.1(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.13.0
+        version: 0.13.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
       '@andesine/ui':
         specifier: 0.12.0
         version: 0.12.0(solid-js@1.9.18)
@@ -44,6 +44,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      pele:
+        specifier: 1.13.0
+        version: 1.13.0
       posthog-js:
         specifier: 1.438.10
         version: 1.438.10(@types/react@19.3.0)
@@ -84,12 +87,12 @@ importers:
 
 packages:
 
-  '@andesine/converters@0.11.0':
-    resolution: {integrity: sha512-UEuzagKNzndLezdbcHtE0k06iA8SQXTk+rr07kHdnv7QdwSas2SSkt4/giA7qG0V3sULI97pQBAtwswWhygbYQ==}
+  '@andesine/converters@0.12.2':
+    resolution: {integrity: sha512-PbHUTumc2KFtxJLSPXw82iyjTXWqn+sukvISwDMqxSY4Q5uKdCppVXzG0D0B6FJ6zDQLebKAvlxUXOHqBKMiQg==}
     engines: {node: '>=22'}
 
-  '@andesine/pages@0.12.1':
-    resolution: {integrity: sha512-4rFE5zu7TiJLxgibUdd7t+Yoo/QrhJQt9VwbtCGMjd0UFFyzcIO5LLdQ1GuJozD5LvTsWJc0vYfSnrUnoWep2A==}
+  '@andesine/pages@0.13.0':
+    resolution: {integrity: sha512-OusyJPS4XNtSZfaIuY61IuQbEE+HxfweYqrnp55IezEtqZIhmaGDS+t4lqBCH7KZjAt53ZW+Yej37eupuFmfsg==}
     engines: {node: '>=24'}
     peerDependencies:
       '@resvg/resvg-js': ^2.6.2
@@ -102,8 +105,8 @@ packages:
       satori:
         optional: true
 
-  '@andesine/sdk@0.17.0':
-    resolution: {integrity: sha512-iL+HGKpO/ystTyF2SCwRLrYEkISnMkjrVqh8BeWs0skVjY8sH2g+we/NP3syQlGxl4wrhwSgzlVhX0XSpdUaeA==}
+  '@andesine/sdk@0.22.0':
+    resolution: {integrity: sha512-v/G1/HQZv5Mdht24TDCbrpObC9XsEK502ywAs3zO0DDlJkjwuJHodI+8mlESJnuHT19zmaVNYW41RYPLwXhTjA==}
     engines: {node: '>=22'}
 
   '@andesine/ui@0.12.0':
@@ -2012,6 +2015,10 @@ packages:
     resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
     engines: {node: '>=0.12'}
 
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+    engines: {node: '>=20.19.0'}
+
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
@@ -2131,8 +2138,8 @@ packages:
   harfbuzzjs@0.10.0:
     resolution: {integrity: sha512-SN8LVwCOzvTq3OPNd0+EAghgXugItz56wst567D1vs7LnnKGWprhi3EG58aVOBwhN8HEbQxL4I9NDWkcXUutRw==}
 
-  hast-util-from-html@2.0.3:
-    resolution: {integrity: sha512-CUSRHXyKjzHov8yKsQjGOElXy/3EKpyX56ELnkHH34vDVw1N1XSQ1ZcAvTyAPtGqLTuKP/uxM+aLkSPqF/EtMw==}
+  hast-util-from-html@2.1.0:
+    resolution: {integrity: sha512-873p9AuH93gBnATbH8rU3YvjTKxyrIeWd/M9tiLMzn3G82Os0xhQurctfnbYUSrDXoyjbJGpJ2qmTpefMw7ZaQ==}
 
   hast-util-from-parse5@8.0.4:
     resolution: {integrity: sha512-Yq7XlXor0Cpb71sI2E0zpv8QxQ5a6rfhDEETk4bcgrFX2SvJAY2PHocWwFtL6U9qyfiyByW3wZ6sZEfP2kW81g==}
@@ -2634,11 +2641,18 @@ packages:
   parse5@7.3.0:
     resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
 
+  parse5@8.1.1:
+    resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
+
+  pele@1.13.0:
+    resolution: {integrity: sha512-Ie8UKY9x00MsuR3jO6AzUwzK2Z6MIV3Tf4EDdITiuk8Uaz8K7g0R082WqsqNaSU8DdgkrRvZThzhit83mi/uiw==}
+    engines: {node: '>=20'}
 
   perfect-debounce@2.1.0:
     resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
@@ -3341,14 +3355,14 @@ packages:
 
 snapshots:
 
-  '@andesine/converters@0.11.0':
+  '@andesine/converters@0.12.2':
     dependencies:
       '@markdoc/markdoc': 0.5.10(@types/react@19.3.0)
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       '@types/react': 19.3.0
       acorn: 8.18.0
-      hast-util-from-html: 2.0.3
+      hast-util-from-html: 2.1.0
       hast-util-to-html: 9.0.5
       mdast-util-mdx-jsx: 3.2.0
       remark-gfm: 4.0.1
@@ -3361,10 +3375,10 @@ snapshots:
       - react
       - supports-color
 
-  '@andesine/pages@0.12.1(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@andesine/pages@0.13.0(@resvg/resvg-js@2.6.2)(astro@7.3.8(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))(satori@0.33.5)(vite@8.3.7(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@andesine/converters': 0.11.0
-      '@andesine/sdk': 0.17.0
+      '@andesine/converters': 0.12.2
+      '@andesine/sdk': 0.22.0
       '@iconify-json/lucide': 1.2.165
       '@iconify-json/simple-icons': 1.2.106
       '@iconify-json/tabler': 1.2.50
@@ -3388,7 +3402,7 @@ snapshots:
       - react
       - supports-color
 
-  '@andesine/sdk@0.17.0':
+  '@andesine/sdk@0.22.0':
     dependencies:
       '@orpc/standard-server': 1.14.14
       openapi-fetch: 0.17.0
@@ -5669,6 +5683,8 @@ snapshots:
 
   entities@6.0.1: {}
 
+  entities@9.0.0: {}
+
   es-module-lexer@2.3.2: {}
 
   es-module-lexer@3.0.4: {}
@@ -5765,12 +5781,12 @@ snapshots:
 
   harfbuzzjs@0.10.0: {}
 
-  hast-util-from-html@2.0.3:
+  hast-util-from-html@2.1.0:
     dependencies:
       '@types/hast': 3.0.5
       devlop: 1.1.0
       hast-util-from-parse5: 8.0.4
-      parse5: 7.3.0
+      parse5: 8.1.1
       vfile: 6.0.3
       vfile-message: 4.0.4
 
@@ -6568,9 +6584,15 @@ snapshots:
     dependencies:
       entities: 6.0.1
 
+  parse5@8.1.1:
+    dependencies:
+      entities: 9.0.0
+
   path-browserify@1.0.1: {}
 
   pathe@2.0.3: {}
+
+  pele@1.13.0: {}
 
   perfect-debounce@2.1.0: {}
 
