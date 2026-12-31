@@ -48,6 +48,36 @@ A new element gets the default values. Andesine shows a form for the props in th
 
 Use `accepts` to set which blocks the content of an element can hold, for example `{ elements: ["Tab"] }` or `{ blocks: ["codeBlock"] }`. Use `rejects` to block some of them, for example `{ elements: ["Accordion"] }`. The editor shows only accepted blocks in the slash menu, refuses edits that add other blocks, and shows a warning next to content that does not fit.
 
+For a fixed layout, use `structure` in place of `accepts` and `rejects`. It lists all blocks of the content, in order:
+
+```ts
+structure: [
+  { block: "heading" },
+  { block: "paragraph", optional: true },
+  { oneOf: [{ element: "Step" }, { element: "Tip" }], repeat: true }
+]
+```
+
+Each item is one block, and nothing else fits. Change that with these fields:
+
+- `repeat` allows more than one.
+- `optional` allows none. With `repeat`, any number fits.
+- `oneOf` takes any of the listed blocks.
+- `props` sets props of an element, and `attrs` sets attributes of a standard block.
+
+Values in `props` and `attrs` are fixed in that place. For example, a row that holds only horizontal layouts, and a diagram that holds Mermaid code:
+
+```ts
+structure: [{ element: "Layout", props: { orientation: "horizontal" }, repeat: true }]
+structure: [{ block: "codeBlock", attrs: { language: "mermaid" } }]
+```
+
+The editor sets these values on each block that a person adds, moves, or changes there, and does not let the person change them. All other values stay free. To allow more than one value, list the same block or element more than once in `oneOf`. The editor ignores `id`, `assetID`, and attributes that the block does not support.
+
+A new element gets the blocks that are not optional, with the default props of the elements. If a person deletes a block that the structure needs, the editor clears it. A person cannot drag it out of the element. `useEditor().append(block)` puts a block in its place in the structure.
+
+Content from the API, or from before you added `structure`, can be different. The editor then shows a warning, and **Clean up content** in the menu of the element corrects the content.
+
 Give a view a `category`, such as `"Docs"`, to show its elements in their own group of the slash menu.
 
 ### Child elements
@@ -66,7 +96,11 @@ A view can also draw its child elements, for example a tab bar for `Tabs`. List 
 </ContentSlot>
 ```
 
-The editor keeps such child elements inside their parent element. To add a child, call `useEditor().append(block)`.
+The editor keeps such child elements inside their parent element. To add a child, call `useEditor().append(block)`. The promise rejects if the block does not fit.
+
+### Child blocks
+
+`children` has the direct child blocks of the element, with their `type`. An element also has its name and `props`, and a code block has its `language`, `title`, and `code`. Use `code` to draw something from the code, for example a diagram. A view does not get other text.
 
 ### Block controls
 

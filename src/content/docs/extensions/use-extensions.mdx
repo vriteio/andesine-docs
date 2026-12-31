@@ -11,19 +11,19 @@ Extensions add features to a workspace. An extension can add:
 - **Block actions** in the block menu of the editor.
 - **Webhooks** and a backend service that work with your content.
 
-Official extensions include [Andesine Pages](/docs/publishing/hosted-sites/), [GitHub Sync](/docs/publishing/github-sync/), and PDF Export, which exports an entry as a PDF and keeps a history of exports.
+Official extensions include [Andesine Pages](/docs/publishing/hosted-sites/), [GitHub Sync](/docs/publishing/github-sync/), PDF Export, which exports an entry as a PDF and keeps a history of exports, and Mermaid, which draws diagrams from [Mermaid](https://mermaid.js.org) code.
 
 ## Install an extension
 
 Go to **Settings → Extensions → Catalog**. You need a role with the **Extensions** permission.
 
 1. Select an extension in **Available extensions**.
-2. Read **What it can do**: the permissions that the extension asks for, such as reading collections or publishing. If it uses an outside service, **External service** shows its address.
+2. Read **What it can do**: the permissions that the extension asks for, such as reading collections or publishing. If it uses an outside service, **External service** shows its address. **Connections** shows the other web addresses that it can use. **Elements** shows the elements that it can read and change in entries, with the code in them.
 3. Install the extension, and fill in its **Settings** if it has any.
 
 ![The install page of an extension with its permissions and external service.](./install-extension-page.webp)
 
-An extension can do only what its permissions allow, and never more than the member who uses it. A workspace can have up to 20 extensions. [Guests](/docs/workspace-administration/guests/) see only the parts of an extension that support guests, such as the PDF Export panel.
+An extension can do only what this list shows, and never more than the member who uses it. A workspace can have up to 20 extensions. [Guests](/docs/workspace-administration/guests/) see only the parts of an extension that support guests, such as the PDF Export panel.
 
 ## Manage installed extensions
 
@@ -38,5 +38,7 @@ The details of an extension show its **Content views**, the element views that i
 ## Updates
 
 Extensions update automatically. If an update asks for more permissions, a new external service, or new web addresses, Andesine disables the extension and shows **An update needs your approval**. A member with the **Extensions** permission, who has all the permissions that the extension asks for, selects **Allow and enable** to turn it on again. Updates that remove permissions apply at once.
+
+An update can also add or change elements without approval. The details of the extension always show the current **Elements**.
 
 If a version of an extension is withdrawn, for example because of a problem, Andesine moves the workspace to the newest version or to the replacement version, or disables the extension if there is neither.
